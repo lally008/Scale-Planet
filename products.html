@@ -998,13 +998,14 @@
       color: #fff;
     }
 
+    /* DOCK */
     .dock {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 900;
-      background: var(--primary);
+      background-color: white;
       border-radius: 100px;
       padding: 5px;
       display: flex;
@@ -1019,6 +1020,7 @@
     }
 
     .dock-btn {
+      background-color: #791bd4;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1043,20 +1045,22 @@
     }
 
     .dock-btn.wa {
-      background: #fff;
-      color: var(--primary);
+      background: #0acf0b;
+      color: white;
     }
 
     .dock-btn.wa:hover {
-      background: var(--primary-pale);
+      background: #5ab35a;
+      color: rgb(72, 75, 81)
     }
 
     .dock-btn.book {
       color: #fff;
+      background-color: #003ead;
     }
 
     .dock-btn.book:hover {
-      background: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.18);
     }
 
     .dock-divider {
@@ -1914,7 +1918,7 @@
         </div>
         <div class="sdd-hero-right">
           <img src="images/placeholder.webp" alt="Same day delivery" class="sdd-hero-img" width="78" height="143">
-      </div>
+        </div>
       </div>
       <div class="sdd-body">
         <div class="sdd-badges">

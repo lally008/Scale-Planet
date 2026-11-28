@@ -139,15 +139,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .footer-bottom a { color: rgba(255,255,255,0.6); transition: color 0.3s; }
 .footer-bottom a:hover { color: #fff; }
 
-.dock { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 900; background: var(--primary); border-radius: 100px; padding: 5px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px -10px rgba(62, 64, 149, 0.5); transition: transform 0.3s; }
+/* DOCK */
+.dock { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 900; background-color: white; border-radius: 100px; padding: 5px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px -10px rgba(62, 64, 149, 0.5); transition: transform 0.3s; }
 .dock:hover { transform: translateX(-50%) translateY(-3px); }
-.dock-btn { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 100px; font-family: var(--font-body); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; transition: all 0.2s; white-space: nowrap; }
+.dock-btn { background-color: #791bd4; display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 100px; font-family: var(--font-body); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; transition: all 0.2s; white-space: nowrap; }
 .dock-btn i { font-size: 14px; }
 .dock-btn:hover { background: rgba(255,255,255,0.18); }
 .dock-btn.wa { background: #0acf0b; color: white; }
 .dock-btn.wa:hover { background: #5ab35a; color: rgb(72, 75, 81)}
-.dock-btn.book { color: #fff; }
-.dock-btn.book:hover { background: rgba(255,255,255,0.18); }
+.dock-btn.book { color: #fff; background-color: #003ead;}
+.dock-btn.book:hover { color: rgba(255,255,255,0.18); }
 .dock-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.3); margin: 0 3px; }
 
 /* SAME DAY DELIVERY POPUP */
