@@ -100,6 +100,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .breadcrumb a:hover { color: var(--primary); }
 .breadcrumb .sep { color: var(--line-dark); }
 .breadcrumb .current { color: var(--primary); }
+.price-display { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.price-display .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 15px; font-weight: 600; }
+.price-display .price-new { color: var(--primary); font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
+.price-display .price-ask { color: var(--primary); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .product-page { max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -315,6 +319,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </a><a href="/products/xf-03-digital-kitchen-scale-stainless-steel-5kg-food-measurements.html" class="related-card">
     <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1795254236511-ytmt6mbxpg.png" alt="XF-03 Digital Kitchen Scale Stainless Steel 5KG" onerror="this.src='/images/placeholder.png'"></div>
     <div class="info"><h4>XF-03 Digital Kitchen Scale Stainless Steel 5KG</h4><div class="price">💰 Ask for Price</div></div>
+  </a><a href="/products/qua-fully-waterproof-kitchen-scale-0-1g-6kg-qua-houshold-scale.html" class="related-card">
+    <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1796213666527-89wnmpyezg4.webp" alt="Qua-Fully Waterproof Kitchen Scale 0.1G × 3KG" onerror="this.src='/images/placeholder.png'"></div>
+    <div class="info"><h4>Qua-Fully Waterproof Kitchen Scale 0.1G × 3KG</h4><div class="price">PKR 4,499</div></div>
   </a>
   </div>
 </section>
@@ -427,6 +434,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.querySelectorAll('.gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
     thumb.classList.add('active');
   }, true);
+  function renderPriceHTML(p) {
+  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
+    return `<div class="price-display"><span class="price-ask">Ask for Price</span></div>`;
+  }
+  if (orig && orig > cur) {
+    return `<div class="price-display">
+              <span class="price-old">PKR ${orig.toLocaleString()}</span>
+      ` + `<span class="price-new">PKR ${cur.toLocaleString()}</span>
+            </div>`;
+  }
+  return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
+}
 
   // Search
   window.searchProducts = function () {
