@@ -168,6 +168,47 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .footer-bottom .legal { display: flex; gap: 16px; flex-wrap: wrap; }
 .footer-bottom a { color: rgba(255,255,255,0.6); transition: color 0.3s; }
 .footer-bottom a:hover { color: #fff; }
+/* ===== NEW: Price display with discount ===== */
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 20px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  align-self: flex-start;
+}
+.price-display .price-old {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+.price-display .price-new {
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+}
+.price-display .price-ask {
+  color: #f39c12;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 768px) {
+  .price-display .price-old { font-size: 14px; }
+  .price-display .price-new { font-size: 22px; }
+  .price-display .price-ask { font-size: 14px; }
+}
 /* DOCK */
 .dock { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 900; background-color: white; border-radius: 100px; padding: 5px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px -10px rgba(62, 64, 149, 0.5); transition: transform 0.3s; }
 .dock:hover { transform: translateX(-50%) translateY(-3px); }
@@ -346,12 +387,38 @@ function esc(v) {
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 }
 
-/* ===== PRODUCT URL (slug wala static page, slug na ho to id wala fallback) ===== */
+/* ===== PRODUCT URL ===== */
 function productUrl(p) {
   const slug = String((p && p.slug) || '').trim();
   return slug
     ? `/products/${encodeURIComponent(slug)}.html`
     : `/product-detail.html?id=${p.id}`;
+}
+
+/* ===== PRICE RENDER HELPER (discount support) =====
+   Agar original_price > price ho to original struck-through + discounted price.
+   Agar original_price khali ya barabar/chota ho to sirf selling price.
+   Ask for Price ho to "Ask for Price" text.                          */
+function renderPriceBlock(p) {
+  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+
+  if (p.stock_status === 'ask-price' || !cur || cur <= 0) {
+    return `<div class="price-display">
+              <span class="price-ask"><i class="fas fa-tags"></i> Ask for Price</span>
+            </div>`;
+  }
+
+  if (orig && orig > cur) {
+    return `<div class="price-display">
+              <span class="price-old">PKR ${orig.toLocaleString()}</span>
+              <span class="price-new">PKR ${cur.toLocaleString()}</span>
+            </div>`;
+  }
+
+  return `<div class="price-display">
+            <span class="price-new">PKR ${cur.toLocaleString()}</span>
+          </div>`;
 }
 
 /* ===== VIDEO ===== */
@@ -360,44 +427,36 @@ function parseVideo(url) {
   if (!url) return null;
   let m;
 
-  // YouTube
   if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/))) {
     const vertical = /\/shorts\//.test(url);
     return { type: 'youtube', embed: `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`,
       thumb: `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg`,
       ratio: vertical ? '9/16' : '16/9', maxW: vertical ? '325px' : '' };
   }
-  // TikTok (full link)
   if ((m = url.match(/tiktok\.com\/(?:@[^\/]+\/video|embed\/v2)\/(\d+)/i))) {
     return { type: 'tiktok', embed: `https://www.tiktok.com/embed/v2/${m[1]}?lang=en-US`,
       ratio: '9/16', maxW: '325px', label: 'Watch on TikTok', icon: 'fab fa-tiktok', oembed: url };
   }
-  // TikTok short links -> embed nahi ho sakte
   if (/tiktok\.com/i.test(url)) {
     return { type: 'external', brand: 'tiktok', href: url, label: 'Watch on TikTok', icon: 'fab fa-tiktok' };
   }
-  // Instagram
   if ((m = url.match(/instagram\.com\/(?:[^\/]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]+)/i))) {
     const kind = m[1].toLowerCase().startsWith('reel') ? 'reel' : m[1].toLowerCase();
     return { type: 'instagram', embed: `https://www.instagram.com/${kind}/${m[2]}/embed`,
       ratio: '9/16', maxW: '360px', label: 'Watch on Instagram', icon: 'fab fa-instagram' };
   }
-  // Facebook
   if (/facebook\.com|fb\.watch/i.test(url)) {
     return { type: 'facebook',
       embed: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true`,
       ratio: '16/9', maxW: '', label: 'Watch on Facebook', icon: 'fab fa-facebook' };
   }
-  // Vimeo
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i))) {
     return { type: 'vimeo', embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1`,
       ratio: '16/9', maxW: '', label: 'Watch on Vimeo', icon: 'fab fa-vimeo-v' };
   }
-  // Direct file
   if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
     return { type: 'file', src: url, ratio: '16/9', maxW: '' };
   }
-  // Baaki sab
   return { type: 'external', brand: 'external', href: url, label: 'Watch Video', icon: 'fas fa-play-circle' };
 }
 
@@ -430,7 +489,6 @@ function getVideoHtml(url) {
   return `<div class="video-block"><h3>Product Video</h3>${inner}</div>`;
 }
 
-/* Sirf TikTok thumbnail laane ke liye (click ka kaam neeche ek hi delegated listener karta hai) */
 function initVideoBlocks() {
   document.querySelectorAll('.video-box[data-oembed]').forEach(box => {
     fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(box.dataset.oembed))
@@ -447,7 +505,6 @@ function initVideoBlocks() {
   });
 }
 
-/* VIDEO CLICK: thumbnail / link / box par kahin bhi click -> video chale (sirf ek baar register hota hai) */
 function playEmbedBox(box) {
   if (box.querySelector('iframe')) return;
   box.innerHTML = `<iframe src="${box.dataset.embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`;
@@ -476,15 +533,11 @@ document.addEventListener('keydown', e => {
 /* ===== MARKDOWN ===== */
 function parseMarkdown(text) {
   if (!text) return '';
-  const normalized = String(text)
-    .replace(/\r\n?/g, '\n')
-    .replace(/\\r\\n|\\n/g, '\n');
-
+  const normalized = String(text).replace(/\r\n?/g, '\n').replace(/\\r\\n|\\n/g, '\n');
   let html = normalized
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
-
   html = html.replace(/\*\*\*((?:(?!\n\n)[\s\S])+?)\*\*\*/g, '<strong><em>$1</em></strong>');
   html = html.replace(/\*\*((?:(?!\n\n)[\s\S])+?)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/(^|[^*\w])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?![*\w])/g, '$1<em>$2</em>');
@@ -541,21 +594,18 @@ function renderProduct(p) {
   crumb.textContent = p.name;
   document.title = `${p.name} — Scale Planet`;
 
-  // Images
   let images = [];
   if (Array.isArray(p.images) && p.images.length > 0) {
     images = p.images.filter(Boolean);
   } else if (p.image) {
     images = [p.image];
   }
-  // Sirf asal alag-alag images (duplicate nahi), max 8
   images = [...new Set(images)].slice(0, 8);
   if (images.length === 0) images = [PLACEHOLDER];
 
   const mainImg = images[0];
   const badgeClass = (p.badge && p.badge.toLowerCase().includes('new')) ? 'badge green' : 'badge';
 
-  // Features
   let featuresList = [];
   if (Array.isArray(p.features) && p.features.length > 0) {
     featuresList = p.features;
@@ -563,15 +613,6 @@ function renderProduct(p) {
     featuresList = ["High Precision", "Durable", "Warranty Available"];
   }
 
-  // Price
-  let priceBlock = "";
-  if (p.stock_status === 'ask-price') {
-    priceBlock = `<div class="product-cat" style="color:#f39c12; font-weight:800;"><i class="fas fa-tags"></i> Ask for Price</div>`;
-  } else if (p.price) {
-    priceBlock = `<div class="product-cat" style="font-size:16px; color:var(--primary); font-weight:800;">PKR ${Number(p.price).toLocaleString()}</div>`;
-  }
-
-  // WhatsApp link
   const waMsg = `Hello Scale Planet Team!\n\nI'm interested in this product:\n\n*${p.name}*\nCategory: ${p.category || ''}\nCapacity: ${p.capacity || ''}\n\nPlease share pricing and availability.`;
   const waLink = `https://wa.me/923234005335?text=${encodeURIComponent(waMsg)}`;
 
@@ -600,7 +641,7 @@ function renderProduct(p) {
         ? `<div class="capacity-box"><i class="fas fa-weight-hanging"></i> Capacity: ${esc(p.capacity)}</div>`
         : ''}
 
-      ${priceBlock}
+      ${renderPriceBlock(p)}
 
       <div class="product-actions" style="margin-top: 10px;">
         <a href="${waLink}" target="_blank" class="btn-main btn-wa">
@@ -636,7 +677,6 @@ function renderProduct(p) {
     </div>
   `;
 
-  /* Main image click -> lightbox */
   const mainImgEl = document.getElementById('mainImage');
   if (mainImgEl) {
     mainImgEl.style.pointerEvents = 'auto';
@@ -644,7 +684,6 @@ function renderProduct(p) {
     mainImgEl.addEventListener('click', () => openLightbox(mainImgEl.src));
   }
 
-  /* Thumbnail click -> swap */
   document.querySelectorAll('.gallery-thumb').forEach(thumb => {
     thumb.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -658,7 +697,6 @@ function renderProduct(p) {
     });
   });
 
-  /* TikTok thumbnail (click khud global listener handle karta hai) */
   initVideoBlocks();
 }
 
@@ -668,7 +706,7 @@ async function showRelated(currentId, category) {
 
   const { data, error } = await supabaseClient
     .from('products')
-    .select('id, name, slug, category, capacity, images, image, price')
+    .select('id, name, slug, category, capacity, images, image, price, original_price, stock_status')
     .eq('category', category)
     .neq('id', currentId)
     .limit(4);
@@ -688,7 +726,7 @@ async function showRelated(currentId, category) {
   `}).join('');
 }
 
-/* INIT: ?id=32 ya ?slug=xyz dono chalte hain (purane links bhi kaam karte rahenge) */
+/* INIT: ?id=32 ya ?slug=xyz dono chalte hain */
 (async function init() {
   const params = new URLSearchParams(window.location.search);
   const id = parseInt(params.get('id'));
