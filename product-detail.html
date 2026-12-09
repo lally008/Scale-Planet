@@ -415,13 +415,14 @@ function renderPriceBlock(p) {
   const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
   const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
 
-  // ✅ Ask for Price OR price khali/0 → show "In Stock"
+  // Ask-price / khali price → ONLY "In Stock"
   if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
     return `<div class="price-display">
               <span class="price-instock"><i class="fas fa-check-circle"></i> In Stock</span>
             </div>`;
   }
 
+  // Discount
   if (orig && orig > cur) {
     return `<div class="price-display">
               <span class="price-old">PKR ${orig.toLocaleString()}</span>
@@ -429,6 +430,7 @@ function renderPriceBlock(p) {
             </div>`;
   }
 
+  // Normal
   return `<div class="price-display">
             <span class="price-new">PKR ${cur.toLocaleString()}</span>
           </div>`;

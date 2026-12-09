@@ -402,7 +402,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     // Ask for price case → show "In Stock" instead of duplicate "Ask for Price"
     if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
-      return `<div class="price-display"><span class="price-ask"><i class="fas fa-check-circle"></i> In Stock</span></div>`;
+      return `<div class="price-display"><span class=""><i class="fas fa-check-circle"></i> In Stock</span></div>`;
     }
 
     // With original price → show old + new
