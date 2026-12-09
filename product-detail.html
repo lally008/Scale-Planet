@@ -168,7 +168,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .footer-bottom .legal { display: flex; gap: 16px; flex-wrap: wrap; }
 .footer-bottom a { color: rgba(255,255,255,0.6); transition: color 0.3s; }
 .footer-bottom a:hover { color: #fff; }
-/* ===== NEW: Price display with discount ===== */
+/* ===== Price display with discount + In Stock ===== */
 .price-display {
   display: flex;
   align-items: baseline;
@@ -204,10 +204,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   align-items: center;
   gap: 8px;
 }
+/* ✅ NEW: In Stock badge style (green) */
+.price-display .price-instock {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 @media (max-width: 768px) {
   .price-display .price-old { font-size: 14px; }
   .price-display .price-new { font-size: 22px; }
   .price-display .price-ask { font-size: 14px; }
+  .price-display .price-instock { font-size: 14px; }
 }
 /* DOCK */
 .dock { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 900; background-color: white; border-radius: 100px; padding: 5px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px -10px rgba(62, 64, 149, 0.5); transition: transform 0.3s; }
@@ -395,17 +407,18 @@ function productUrl(p) {
     : `/product-detail.html?id=${p.id}`;
 }
 
-/* ===== PRICE RENDER HELPER (discount support) =====
-   Agar original_price > price ho to original struck-through + discounted price.
-   Agar original_price khali ya barabar/chota ho to sirf selling price.
-   Ask for Price ho to "Ask for Price" text.                          */
+/* ===== PRICE RENDER HELPER (discount + In Stock) =====
+   - ask-price ya price empty/0 → "In Stock" (green)
+   - original_price > price → struck-through original + discounted price
+   - warna sirf selling price                                */
 function renderPriceBlock(p) {
   const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
   const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
 
-  if (p.stock_status === 'ask-price' || !cur || cur <= 0) {
+  // ✅ Ask for Price OR price khali/0 → show "In Stock"
+  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
     return `<div class="price-display">
-              <span class="price-ask"><i class="fas fa-tags"></i> Ask for Price</span>
+              <span class="price-instock"><i class="fas fa-check-circle"></i> In Stock</span>
             </div>`;
   }
 
