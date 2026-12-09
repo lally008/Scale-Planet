@@ -88,6 +88,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .breadcrumb a:hover { color: var(--primary); }
 .breadcrumb .sep { color: var(--line-dark); }
 .breadcrumb .current { color: var(--primary); }
+.price-display { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.price-display .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 15px; font-weight: 600; }
+.price-display .price-new { color: var(--primary); font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
+.price-display .price-ask { color: var(--primary); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .product-page { max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -265,7 +269,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <h1>300KG Digital Platform Weighing Scale with 16x16 Inch Chequered Plate – Scale Planet</h1>
       <div class="model-number"><i class="fas fa-barcode"></i> Model: Dairy Scale</div>
       
-      <div class="price"><span class="current">PKR 12,499</span></div>
+      <div class="price-display"><span class="price-new">PKR 12,499</span></div>
 
       <div class="actions">
         <a href="https://wa.me/923234005335?text=Hi%20Scale%20Planet%2C%20I'm%20interested%20in%20buying%20the%20300KG%20Digital%20Platform%20Weighing%20Scale%20with%2016x16%20Inch%20Chequered%20Plate%20%E2%80%93%20Scale%20Planet%20(PKR%2012%2C499).%20Please%20guide%20me%20further." target="_blank" rel="noopener" class="btn-wa">
@@ -411,6 +415,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.querySelectorAll('.gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
     thumb.classList.add('active');
   }, true);
+  function renderPriceHTML(p) {
+  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
+    return `<div class="price-display"><span class="price-ask">Ask for Price</span></div>`;
+  }
+  if (orig && orig > cur) {
+    return `<div class="price-display">
+              <span class="price-old">PKR ${orig.toLocaleString()}</span>
+      ` + `<span class="price-new">PKR ${cur.toLocaleString()}</span>
+            </div>`;
+  }
+  return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
+}
 
   // Search
   window.searchProducts = function () {

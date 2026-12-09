@@ -88,6 +88,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .breadcrumb a:hover { color: var(--primary); }
 .breadcrumb .sep { color: var(--line-dark); }
 .breadcrumb .current { color: var(--primary); }
+.price-display { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.price-display .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 15px; font-weight: 600; }
+.price-display .price-new { color: var(--primary); font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
+.price-display .price-ask { color: var(--primary); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .product-page { max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -265,7 +269,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <h1>Scale Tronix ST-100 Digital Weighing Indicator with, KG/LB Modes &amp; RS-232 Serial Port</h1>
       <div class="model-number"><i class="fas fa-barcode"></i> Model: Scales Suppliers</div>
       
-      <div style="padding:12px 0; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0;"><span style="font-size:24px; font-weight:800; color:#f39c12;">💰 Ask for Price</span></div>
+      <div class="price-display"><span class="price-ask">Ask for Price</span></div>
 
       <div class="actions">
         <a href="https://wa.me/923234005335?text=Hi%20Scale%20Planet%2C%20I'm%20interested%20in%20knowing%20the%20price%20of%20%22Scale%20Tronix%20ST-100%20Digital%20Weighing%20Indicator%20with%2C%20KG%2FLB%20Modes%20%26%20RS-232%20Serial%20Port%22.%20Please%20guide%20me." target="_blank" rel="noopener" class="btn-wa">
@@ -414,6 +418,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.querySelectorAll('.gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
     thumb.classList.add('active');
   }, true);
+  function renderPriceHTML(p) {
+  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
+    return `<div class="price-display"><span class="price-ask">Ask for Price</span></div>`;
+  }
+  if (orig && orig > cur) {
+    return `<div class="price-display">
+              <span class="price-old">PKR ${orig.toLocaleString()}</span>
+      ` + `<span class="price-new">PKR ${cur.toLocaleString()}</span>
+            </div>`;
+  }
+  return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
+}
 
   // Search
   window.searchProducts = function () {
