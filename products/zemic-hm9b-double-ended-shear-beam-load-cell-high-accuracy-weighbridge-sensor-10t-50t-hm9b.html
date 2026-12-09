@@ -91,7 +91,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .price-display { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 .price-display .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 15px; font-weight: 600; }
 .price-display .price-new { color: var(--primary); font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
-.price-display .price-ask { color: var(--primary); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.price-display .price-ask { color: var(--green); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .product-page { max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -271,11 +271,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <h1>ZEMIC HM9B Double Ended Shear Beam Load Cell – High Accuracy Weighbridge Sensor (10T–50T)</h1>
       <div class="model-number"><i class="fas fa-barcode"></i> Model: HM9B</div>
       
-      <div class="price-display"><span class="price-ask">Ask for Price</span></div>
+      <div class="price-display"><span class="price-ask" style="color:#18a957;"><i class="fas fa-check-circle"></i> In Stock</span></div>
 
       <div class="actions">
         <a href="https://wa.me/923234005335?text=Hi%20Scale%20Planet%2C%20I'm%20interested%20in%20knowing%20the%20price%20of%20%22ZEMIC%20HM9B%20Double%20Ended%20Shear%20Beam%20Load%20Cell%20%E2%80%93%20High%20Accuracy%20Weighbridge%20Sensor%20(10T%E2%80%9350T)%22.%20Please%20guide%20me." target="_blank" rel="noopener" class="btn-wa">
-          <i class="fab fa-whatsapp"></i> Ask for Price
+          <i class="fab fa-whatsapp"></i> Ask Price on WhatsApp
         </a>
         <a href="/products.html" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Products</a>
       </div>
@@ -391,14 +391,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.body.style.overflow = '';
   }
 
-  // Sirf BADI (main) image par click -> full view
   if (galleryMain) {
     galleryMain.addEventListener('click', function () { openLightbox(mainImg.src); });
   }
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox || e.target.closest('#lightboxClose')) closeLightbox(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
 
-  // Niche ke thumbnails par click -> sirf main image badle (full view nahi)
   document.addEventListener('click', function (e) {
     var thumb = e.target.closest('.gallery-thumb');
     if (!thumb) return;
@@ -411,22 +409,29 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.querySelectorAll('.gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
     thumb.classList.add('active');
   }, true);
-  function renderPriceHTML(p) {
-  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
-  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
-  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
-    return `<div class="price-display"><span class="price-ask">Ask for Price</span></div>`;
-  }
-  if (orig && orig > cur) {
-    return `<div class="price-display">
-              <span class="price-old">PKR ${orig.toLocaleString()}</span>
-      ` + `<span class="price-new">PKR ${cur.toLocaleString()}</span>
-            </div>`;
-  }
-  return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
-}
 
-  // Search
+  // ===== UPDATED PRICE LOGIC =====
+  function renderPriceHTML(p) {
+    const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+    const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+
+    // Ask for price case → show "In Stock" instead of duplicate "Ask for Price"
+    if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
+      return `<div class="price-display"><span class="price-ask"><i class="fas fa-check-circle"></i> In Stock</span></div>`;
+    }
+
+    // With original price → show old + new
+    if (orig && orig > cur) {
+      return `<div class="price-display">
+                <span class="price-old">PKR ${orig.toLocaleString()}</span>
+                <span class="price-new">PKR ${cur.toLocaleString()}</span>
+              </div>`;
+    }
+
+    // Normal price
+    return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
+  }
+
   window.searchProducts = function () {
     var q = document.getElementById('searchInput').value.trim();
     if (q) window.location.href = '/products.html?search=' + encodeURIComponent(q);
