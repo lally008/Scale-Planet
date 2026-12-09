@@ -85,7 +85,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .price-display { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 .price-display .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 15px; font-weight: 600; }
 .price-display .price-new { color: var(--primary); font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
-.price-display .price-ask { color: var(--primary); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.price-display .price-ask { color: var(--green); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .product-page { max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -259,11 +259,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <h1>AX-60 Plus Digital Weighing Indicator – Industrial Weight Scale Display</h1>
       <div class="model-number"><i class="fas fa-barcode"></i> Model: Best In Lahore</div>
       
-      <div class="price-display"><span class="price-ask">Ask for Price</span></div>
+      <div class="price-display"><span class="price-ask" style="color:#18a957;"><i class="fas fa-check-circle"></i> In Stock</span></div>
 
       <div class="actions">
         <a href="https://wa.me/923234005335?text=Hi%20Scale%20Planet%2C%20I'm%20interested%20in%20knowing%20the%20price%20of%20%22AX-60%20Plus%20Digital%20Weighing%20Indicator%20%E2%80%93%20Industrial%20Weight%20Scale%20Display%22.%20Please%20guide%20me." target="_blank" rel="noopener" class="btn-wa">
-          <i class="fab fa-whatsapp"></i> Ask for Price
+          <i class="fab fa-whatsapp"></i> Ask Price on WhatsApp
         </a>
         <a href="/products.html" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Products</a>
       </div>
@@ -286,16 +286,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="related-grid">
     <a href="/products/sang-d-60-digital-weighing-indicator-high-precision-led-weight-display-sang-d60.html" class="related-card">
     <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1794631664564-9dz5ngprs14.png" alt="SANG D-60 Digital Weighing Indicator – High Precision LED Weight Display" onerror="this.src='/images/placeholder.png'"></div>
-    <div class="info"><h4>SANG D-60 Digital Weighing Indicator – High Precision LED Weight Display</h4><div class="price">💰 Ask for Price</div></div>
+    <div class="info"><h4>SANG D-60 Digital Weighing Indicator – High Precision LED Weight Display</h4><div class="price"><span style="color:#18a957; font-weight:700;"><i class="fas fa-check-circle"></i> In Stock</span></div></div>
   </a><a href="/products/ird-r2-stainless-steel-weighing-indicator-ird-r2.html" class="related-card">
     <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1794666541806-r1o5fm825z.png" alt="IRD R2 STAINLESS STEEL WEIGHING INDICATOR" onerror="this.src='/images/placeholder.png'"></div>
-    <div class="info"><h4>IRD R2 STAINLESS STEEL WEIGHING INDICATOR</h4><div class="price">💰 Ask for Price</div></div>
+    <div class="info"><h4>IRD R2 STAINLESS STEEL WEIGHING INDICATOR</h4><div class="price"><span style="color:#18a957; font-weight:700;"><i class="fas fa-check-circle"></i> In Stock</span></div></div>
   </a><a href="/products/mark-weigh-a150-digital-weighing-indicator-with-built-in-thermal-printer-mark-weigh-a150.html" class="related-card">
     <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1794649596558-cqrs2ycjaii.png" alt="Mark Weigh A150 Digital Weighing Indicator with Built-in Thermal Printer" onerror="this.src='/images/placeholder.png'"></div>
-    <div class="info"><h4>Mark Weigh A150 Digital Weighing Indicator with Built-in Thermal Printer</h4><div class="price">💰 Ask for Price</div></div>
+    <div class="info"><h4>Mark Weigh A150 Digital Weighing Indicator with Built-in Thermal Printer</h4><div class="price"><span style="color:#18a957; font-weight:700;"><i class="fas fa-check-circle"></i> In Stock</span></div></div>
   </a><a href="/products/delta-2-plus-digital-weighing-indicator-best-weighing-solution.html" class="related-card">
     <div class="image"><img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1795150591447-awc2kfwmagp.png" alt="DELTA-2 PLUS Digital Weighing Indicator" onerror="this.src='/images/placeholder.png'"></div>
-    <div class="info"><h4>DELTA-2 PLUS Digital Weighing Indicator</h4><div class="price">💰 Ask for Price</div></div>
+    <div class="info"><h4>DELTA-2 PLUS Digital Weighing Indicator</h4><div class="price"><span style="color:#18a957; font-weight:700;"><i class="fas fa-check-circle"></i> In Stock</span></div></div>
   </a>
   </div>
 </section>
@@ -388,14 +388,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.body.style.overflow = '';
   }
 
-  // Sirf BADI (main) image par click -> full view
   if (galleryMain) {
     galleryMain.addEventListener('click', function () { openLightbox(mainImg.src); });
   }
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox || e.target.closest('#lightboxClose')) closeLightbox(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
 
-  // Niche ke thumbnails par click -> sirf main image badle (full view nahi)
   document.addEventListener('click', function (e) {
     var thumb = e.target.closest('.gallery-thumb');
     if (!thumb) return;
@@ -408,22 +406,29 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     document.querySelectorAll('.gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
     thumb.classList.add('active');
   }, true);
-  function renderPriceHTML(p) {
-  const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
-  const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
-  if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
-    return `<div class="price-display"><span class="price-ask">Ask for Price</span></div>`;
-  }
-  if (orig && orig > cur) {
-    return `<div class="price-display">
-              <span class="price-old">PKR ${orig.toLocaleString()}</span>
-      ` + `<span class="price-new">PKR ${cur.toLocaleString()}</span>
-            </div>`;
-  }
-  return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
-}
 
-  // Search
+  // ===== UPDATED PRICE LOGIC =====
+  function renderPriceHTML(p) {
+    const cur  = (p.price != null && p.price !== '') ? Number(p.price) : null;
+    const orig = (p.original_price != null && p.original_price !== '') ? Number(p.original_price) : null;
+
+    // Ask for price case → show "In Stock" instead of duplicate "Ask for Price"
+    if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
+      return `<div class="price-display"><span class="price-ask"><i class="fas fa-check-circle"></i> In Stock</span></div>`;
+    }
+
+    // With original price → show old + new
+    if (orig && orig > cur) {
+      return `<div class="price-display">
+                <span class="price-old">PKR ${orig.toLocaleString()}</span>
+                <span class="price-new">PKR ${cur.toLocaleString()}</span>
+              </div>`;
+    }
+
+    // Normal price
+    return `<div class="price-display"><span class="price-new">PKR ${cur.toLocaleString()}</span></div>`;
+  }
+
   window.searchProducts = function () {
     var q = document.getElementById('searchInput').value.trim();
     if (q) window.location.href = '/products.html?search=' + encodeURIComponent(q);
