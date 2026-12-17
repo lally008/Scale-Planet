@@ -260,6 +260,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1796374202380-xp027sxosnl.webp" alt="Thumbnail 1">
     </div><div class="gallery-thumb" data-img="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1796374263354-mkaecl51f6k.webp">
       <img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1796374263354-mkaecl51f6k.webp" alt="Thumbnail 2">
+    </div><div class="gallery-thumb" data-img="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503005269-tzg0k6vucgn.webp">
+      <img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503005269-tzg0k6vucgn.webp" alt="Thumbnail 3">
+    </div><div class="gallery-thumb" data-img="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503009063-9kwa2dsbadw.webp">
+      <img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503009063-9kwa2dsbadw.webp" alt="Thumbnail 4">
+    </div><div class="gallery-thumb" data-img="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503012079-0ily5absai8p.webp">
+      <img src="https://pub-b41429f992884aaf93d6d6ce5899ff43.r2.dev/products/1797503012079-0ily5absai8p.webp" alt="Thumbnail 5">
     </div></div>
     </div>
 
@@ -415,7 +421,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     // Ask for price case → show "In Stock" instead of duplicate "Ask for Price"
     if (p.stock_status === 'ask-price' || cur === null || cur <= 0) {
-      return `<div class="price-display"><span class="price-ask"><i class="fas fa-check-circle"></i> In Stock</span></div>`;
+      return `<div class="price-display"><span class=""><i class="fas fa-check-circle"></i> In Stock</span></div>`;
     }
 
     // With original price → show old + new
